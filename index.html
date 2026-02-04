@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>キャリアアップ助成金：正社員化コース案内</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .chart-container { position: relative; width: 100%; height: 280px; max-width: 500px; margin: 0 auto; }
+        
+        /* 矢印の図解 */
+        .step-bubble::after { content: '→'; position: absolute; right: -1.5rem; top: 30%; transform: translateY(-50%); color: #cbd5e1; font-weight: bold; font-size: 1.5rem; }
+        @media (max-width: 768px) { .step-bubble::after { content: '↓'; right: 50%; bottom: -1rem; top: auto; transform: translateX(50%); } }
+        
+        /* アイコン円 */
+        .icon-circle { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; }
+        
+        /* カスタムレンジスライダー */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+    <!-- Chosen Palette: Slate & Amber (信頼感とインパクト) -->
+    <!-- Application Structure Plan:
+         1. 視覚的ヘッダー: 大きな数字でメリットを提示。
+         2. 比較ビュー: 課題とメリットを対比。
+         3. ライブシミュレーター: ユーザーが自分で動かして金額を確認できる。
+         4. 要件チェック: 3つのポイントに集約。
+         5. プロセス図: 手続きの流れをフローで表示。
+    -->
+    <!-- Visualization & Content Choices:
+         - Chart.js: 受給額の伸びを横棒グラフで表現。
+         - CSS Flex/Grid: レスポンシブなカードレイアウト。
+         - JS Logic: 中小/大企業の切り替えと数値の連動。
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="pb-12">
+
+    <!-- Hero Section -->
+    <header class="bg-slate-900 text-white py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block bg-amber-500 text-slate-900 px-4 py-1 rounded-full text-sm font-bold mb-4">経営者・人事担当者様へ</span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
+                正社員化で<br>
+                <span class="text-amber-400 text-5xl md:text-7xl">最大 80 万円</span><br class="md:hidden"> の受給
+            </h1>
+            <p class="text-slate-400 text-xl max-w-2xl mx-auto font-medium">
+                「キャリアアップ助成金」を活用して、優秀な人材の定着と経営コストの削減を同時に実現しませんか？
+            </p>
+        </div>
+    </header>
+
+    <!-- Section 1: Visual Comparison -->
+    <section class="max-w-5xl mx-auto px-4 -mt-12">
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Bad Case -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl border-t-8 border-slate-300">
+                <div class="icon-circle bg-slate-100 text-slate-400">×</div>
+                <h3 class="text-center font-bold text-xl mb-6 text-slate-700">現状のままだと…</h3>
+                <ul class="space-y-4 text-slate-500">
+                    <li class="flex items-start">
+                        <span class="text-red-400 mr-2 font-bold text-lg leading-none">●</span>
+                        <span>不安定な雇用により、<span class="text-slate-800 font-bold">離職率</span>が高い</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-red-400 mr-2 font-bold text-lg leading-none">●</span>
+                        <span>採用コスト・教育コストが<span class="text-slate-800 font-bold">何度も発生</span>する</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-red-400 mr-2 font-bold text-lg leading-none">●</span>
+                        <span>スタッフのモチベーションが上がりにくい</span>
+                    </li>
+                </ul>
+            </div>
+            <!-- Good Case -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl border-t-8 border-amber-500">
+                <div class="icon-circle bg-amber-100 text-amber-500">✓</div>
+                <h3 class="text-center font-bold text-xl mb-6 text-slate-800">正社員化すれば！</h3>
+                <ul class="space-y-4 text-slate-700">
+                    <li class="flex items-start">
+                        <span class="text-amber-500 mr-2 font-bold text-lg leading-none">★</span>
+                        <span><span class="text-amber-600 font-bold">1人あたり最大80万円</span>の助成金受給</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-500 mr-2 font-bold text-lg leading-none">★</span>
+                        <span>即戦力の定着により、<span class="font-bold">採用コストを大幅削減</span></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-500 mr-2 font-bold text-lg leading-none">★</span>
+                        <span>「正社員」という安心感で、生産性が向上</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Simulator (The "Wow" Part) -->
+    <section class="max-w-5xl mx-auto px-4 mt-24">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-black mb-2 text-slate-800">受給額シミュレーション</h2>
+            <p class="text-slate-500 font-medium">貴社の場合、いくら受給できるか確認しましょう</p>
+        </div>
+
+        <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-slate-100">
+            <!-- Inputs -->
+            <div class="bg-slate-50 p-10 md:w-5/12 border-b md:border-b-0 md:border-r border-slate-200">
+                <div class="mb-12">
+                    <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">正社員転換する人数</label>
+                    <div class="flex items-end justify-between mb-4">
+                        <span class="text-slate-400 text-sm font-bold">1名</span>
+                        <div class="flex items-baseline">
+                            <span id="empCountText" class="text-6xl font-black text-amber-500 leading-none">1</span>
+                            <span class="text-slate-400 font-bold ml-1">名</span>
+                        </div>
+                        <span class="text-slate-400 text-sm font-bold">20名</span>
+                    </div>
+                    <input type="range" id="empRange" min="1" max="20" value="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">企業規模</label>
+                        <div class="flex p-1 bg-slate-200 rounded-2xl">
+                            <button id="btnSme" class="flex-1 py-3 rounded-xl bg-white text-slate-800 shadow-sm font-bold text-sm transition-all">中小企業</button>
+                            <button id="btnLarge" class="flex-1 py-3 rounded-xl text-slate-500 font-bold text-sm transition-all">大企業</button>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center justify-between cursor-pointer p-5 bg-white rounded-2xl border-2 border-slate-100 hover:border-amber-300 transition-all shadow-sm">
+                        <div class="flex-1">
+                            <span class="text-sm font-bold text-slate-700 block">生産性向上要件</span>
+                            <span class="text-[10px] text-slate-400 font-medium">※利益率などが向上した場合に加算</span>
+                        </div>
+                        <input type="checkbox" id="prodCheck" class="w-6 h-6 rounded accent-amber-500">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Result Display -->
+            <div class="p-10 md:w-7/12 flex flex-col justify-center bg-white">
+                <div class="text-center mb-10">
+                    <p class="text-slate-400 font-black text-xs uppercase tracking-widest mb-2">想定受給額 合計</p>
+                    <div class="flex items-center justify-center">
+                        <span class="text-2xl font-black text-slate-300 mr-2">¥</span>
+                        <span id="totalDisplay" class="text-6xl md:text-7xl font-black text-slate-900 tracking-tighter">570,000</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="subsidyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Requirements (Simplified Cards) -->
+    <section class="max-w-5xl mx-auto px-4 mt-24">
+        <h2 class="text-3xl font-black text-center mb-12 text-slate-800">受給の条件は「たったこれだけ」</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-[2rem] text-center shadow-sm border border-slate-50 transition-all hover:-translate-y-1 hover:shadow-lg">
+                <div class="icon-circle bg-blue-50 text-blue-600">🏢</div>
+                <h3 class="font-black text-lg mb-3">雇用保険の加入</h3>
+                <p class="text-sm text-slate-500 leading-relaxed font-medium">雇用保険適用事業所であり、保険料の滞納がないこと。</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] text-center shadow-sm border border-slate-50 transition-all hover:-translate-y-1 hover:shadow-lg">
+                <div class="icon-circle bg-indigo-50 text-indigo-600">⏰</div>
+                <h3 class="font-black text-lg mb-3">6ヶ月の雇用実績</h3>
+                <p class="text-sm text-slate-500 leading-relaxed font-medium">転換前に「有期雇用」として半年以上働いていること。</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] text-center shadow-sm border border-slate-50 transition-all hover:-translate-y-1 hover:shadow-lg">
+                <div class="icon-circle bg-amber-50 text-amber-600">📈</div>
+                <h3 class="font-black text-lg mb-3">3%以上の昇給</h3>
+                <p class="text-sm text-slate-500 leading-relaxed font-medium">正社員転換に合わせて、基本給などを3%以上増額すること。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Visual Process Flow -->
+    <section class="max-w-5xl mx-auto px-4 mt-24">
+        <div class="bg-slate-900 text-white p-10 md:p-20 rounded-[4rem] shadow-2xl">
+            <h2 class="text-2xl md:text-4xl font-black text-center mb-16">申請から受給までのステップ</h2>
+            <div class="flex flex-col md:flex-row items-start justify-between gap-12 md:gap-4">
+                <!-- Step 1 -->
+                <div class="relative step-bubble flex-1 text-center w-full">
+                    <div class="w-16 h-16 bg-amber-400 text-slate-900 rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-6 transform rotate-6">1</div>
+                    <h4 class="font-black text-lg mb-2">計画書の提出</h4>
+                    <p class="text-xs text-slate-400 px-4 font-medium leading-relaxed">まずは計画書を提出。正社員にする<span class="text-white">「前」</span>が重要です。</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative step-bubble flex-1 text-center w-full">
+                    <div class="w-16 h-16 bg-slate-700 text-white rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-6 transform -rotate-3">2</div>
+                    <h4 class="font-black text-lg mb-2 text-white">正社員への転換</h4>
+                    <p class="text-xs text-slate-400 px-4 font-medium leading-relaxed">就業規則に基づき転換し、6ヶ月間雇用を継続します。</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative step-bubble flex-1 text-center w-full">
+                    <div class="w-16 h-16 bg-slate-700 text-white rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-6 transform rotate-2">3</div>
+                    <h4 class="font-black text-lg mb-2 text-white">支給申請</h4>
+                    <p class="text-xs text-slate-400 px-4 font-medium leading-relaxed">転換から6ヶ月経過後、労働局へ必要書類を提出します。</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="flex-1 text-center w-full">
+                    <div class="w-16 h-16 bg-green-500 text-white rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-6 transform -rotate-6 shadow-xl shadow-green-500/20">¥</div>
+                    <h4 class="font-black text-lg mb-2 text-green-400">助成金の受給</h4>
+                    <p class="text-xs text-slate-400 px-4 font-medium leading-relaxed">審査完了後、御社の指定口座へ現金が振り込まれます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="max-w-2xl mx-auto px-4 mt-24 text-center">
+        <div class="bg-amber-50 border-4 border-amber-200 p-12 rounded-[3rem] shadow-lg">
+            <h2 class="text-3xl font-black mb-6 text-slate-800">まずは受給診断から</h2>
+            <p class="text-slate-600 mb-8 font-medium italic">「うちの会社も対象になる？」<br>そんな疑問に専門家がお答えします。</p>
+            <button class="w-full bg-amber-500 hover:bg-amber-600 text-white font-black py-6 rounded-3xl shadow-2xl transition-all hover:scale-105 active:scale-95 text-xl tracking-widest uppercase">
+                無料相談を予約する
+            </button>
+            <p class="mt-6 text-xs text-slate-400 font-bold">※厚生労働省の規定に基づき、提携社会保険労務士が正式にサポートいたします。</p>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // --- 助成金レート定義 ---
+        const rates = {
+            sme: { base: 570000, prod: 800000 },
+            large: { base: 427500, prod: 600000 }
+        };
+
+        let currentScale = 'sme';
+        let myChart;
+
+        // --- DOM要素 ---
+        const slider = document.getElementById('empRange');
+        const countText = document.getElementById('empCountText');
+        const prodCheck = document.getElementById('prodCheck');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const btnSme = document.getElementById('btnSme');
+        const btnLarge = document.getElementById('btnLarge');
+
+        function update() {
+            const count = parseInt(slider.value);
+            countText.textContent = count;
+
+            const unitPrice = prodCheck.checked ? rates[currentScale].prod : rates[currentScale].base;
+            const total = unitPrice * count;
+            
+            // 数値のアニメーション
+            animateNumber(totalDisplay, total);
+
+            // グラフの更新
+            updateChart(total);
+        }
+
+        function animateNumber(element, target) {
+            const start = parseInt(element.textContent.replace(/,/g, ''));
+            const duration = 500;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const current = Math.floor(progress * (target - start) + start);
+                element.textContent = current.toLocaleString();
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        function updateChart(val) {
+            const ctx = document.getElementById('subsidyChart').getContext('2d');
+            if (myChart) {
+                myChart.data.datasets[0].data = [val];
+                myChart.update();
+            } else {
+                myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['助成金総額'],
+                        datasets: [{
+                            data: [val],
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 16,
+                            barThickness: 60
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { beginAtZero: true, grid: { display: false }, ticks: { display: false }, border: { display: false } },
+                            y: { grid: { display: false }, ticks: { display: false }, border: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // --- イベント ---
+        slider.addEventListener('input', update);
+        prodCheck.addEventListener('change', update);
+        
+        btnSme.addEventListener('click', () => {
+            currentScale = 'sme';
+            btnSme.className = "flex-1 py-3 rounded-xl bg-white text-slate-800 shadow-sm font-bold text-sm transition-all";
+            btnLarge.className = "flex-1 py-3 rounded-xl text-slate-500 font-bold text-sm transition-all";
+            update();
+        });
+
+        btnLarge.addEventListener('click', () => {
+            currentScale = 'large';
+            btnLarge.className = "flex-1 py-3 rounded-xl bg-white text-slate-800 shadow-sm font-bold text-sm transition-all";
+            btnSme.className = "flex-1 py-3 rounded-xl text-slate-500 font-bold text-sm transition-all";
+            update();
+        });
+
+        // 初回起動
+        window.onload = update;
+    </script>
+</body>
+</html>
